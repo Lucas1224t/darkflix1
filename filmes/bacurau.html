@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bacurau | DarkFlix</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080f18;color:#fff;font-family:Arial,Helvetica,sans-serif}
+.hero{min-height:520px;background:linear-gradient(90deg,#05090f 8%,rgba(5,9,15,.90) 42%,rgba(5,9,15,.35) 100%),url("../img/imagens/bacurau.jpg") center/cover no-repeat;display:flex;align-items:flex-end}
+.hero-content{max-width:1200px;width:100%;margin:auto;padding:60px 25px 45px}
+.logo{color:#1685ff;font-weight:900;letter-spacing:2px;margin-bottom:22px}
+h1{font-size:clamp(34px,6vw,64px);margin:0 0 15px;max-width:850px}
+.meta{display:flex;gap:14px;flex-wrap:wrap;color:#d7e5f5;margin-bottom:18px}
+.tag{background:#1685ff;padding:6px 10px;border-radius:5px;font-weight:bold}
+.synopsis{font-size:18px;line-height:1.65;max-width:800px;color:#e1e9f2}
+.container{max-width:1200px;margin:auto;padding:35px 25px 60px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:35px}
+.btn{display:inline-block;padding:13px 22px;border-radius:7px;text-decoration:none;font-weight:bold;background:#1685ff;color:#fff}
+.btn.secondary{background:#26384c}
+.section{margin-top:35px}
+.section h2{font-size:24px;border-left:4px solid #1685ff;padding-left:12px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
+.info{background:#101d2b;border:1px solid #1c344c;border-radius:10px;padding:18px}
+.info strong{display:block;color:#8ebbe8;font-size:12px;text-transform:uppercase;margin-bottom:7px}
+.cast{line-height:1.8;color:#d5dfeb}
+.note{font-size:12px;color:#8196aa;margin-top:35px}
+video{width:100%;max-width:1100px;display:block;margin:0 auto 35px;background:#000;border-radius:10px}
+@media(max-width:600px){.hero{min-height:560px}.hero-content{padding:40px 18px 30px}.container{padding:25px 18px 45px}}
+
+/* DARKFLIX VISUAL REFRESH */
+body{background:#080611!important;color:#f8f5ff!important} .hero{background-color:#080611!important} .logo{color:#e879f9!important;text-shadow:0 0 22px #a855f755} .tag,.btn{background:linear-gradient(135deg,#8b5cf6,#f72585)!important;color:#fff!important} .btn.secondary{background:#251438!important;border:1px solid #8b5cf6!important} .section h2{border-left-color:#f72585!important;color:#f0abfc!important} .info{background:#151025!important;border-color:#4c2670!important} .info strong{color:#c4b5fd!important} .meta{color:#f0e7ff!important} a{transition:filter .2s,transform .2s} a:hover{filter:brightness(1.18)}
+
+/* DarkFlix V2 — player e controles */
+body{background:#06152e;color:#f3f8ff}
+.logo{color:#48b5ff;text-shadow:0 0 18px #1685ff55}
+.tag,.btn{background:#0878e8;color:#fff;border:1px solid #2994ff;cursor:pointer;transition:transform .18s,background .18s,box-shadow .18s}
+.btn:hover{background:#0862c5;transform:translateY(-1px);box-shadow:0 5px 18px #0878e855}
+.btn.secondary{background:#102c50;border:1px solid #2c5b8b}
+.section h2{border-left-color:#1685ff;color:#dceeff}
+.info{background:#0b2343;border-color:#1c4772}
+.info strong{color:#70baff}
+.film-player{margin:28px 0 38px;padding:18px;background:#071b35;border:1px solid #1d5489;border-radius:12px;box-shadow:0 10px 32px #0005}
+.film-player[hidden]{display:none}
+.player-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.player-heading h2{margin:0;font-size:20px}
+.film-player video{width:100%;max-width:none;max-height:72vh;aspect-ratio:16/9;object-fit:contain;background:#000;margin:0 auto 10px}
+.player-status{margin:8px 0 0;color:#b9d9f7;font-size:14px;line-height:1.5}
+@media(max-width:600px){.film-player{padding:12px}.player-heading h2{font-size:18px}}
+
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="hero-content">
+    <div class="logo">DarkFlix</div>
+    <h1>Bacurau</h1>
+    <div class="meta"><span class="tag">Ação • Suspense • Ficção científica</span><span>2019</span><span>16 anos</span><span>132 min</span></div>
+    <p class="synopsis">Em um futuro próximo, o povoado de Bacurau desaparece misteriosamente do mapa. Quando assassinatos começam a acontecer, os moradores precisam se unir contra um inimigo desconhecido.</p>
+  </div>
+</section>
+
+<main class="container">
+  <div class="actions">
+    <button class="btn" id="playFilmButton" type="button" data-video="../videos/Bacurau.mp4">▶ ASSISTIR FILME</button>
+    <a class="btn secondary" href="../index.html">← VOLTAR AO CATÁLOGO</a>
+  </div>
+
+  <section class="film-player" id="filmPlayer" hidden aria-label="Reprodutor do filme">
+    <div class="player-heading"><h2>▶ Reprodutor DarkFlix</h2><button class="btn secondary" id="closeFilmPlayer" type="button">Fechar player ✕</button></div>
+    <video id="filmVideo" controls playsinline preload="metadata">Seu navegador não suporta reprodução de vídeo.</video>
+    <p class="player-status" id="playerStatus" role="status">Carregando vídeo...</p>
+  </section>
+
+  <div class="section">
+    <h2>Sobre o filme</h2>
+    <div class="info-grid">
+      <div class="info"><strong>Direção</strong>Kleber Mendonça Filho e Juliano Dornelles</div>
+      <div class="info"><strong>Roteiro / Autores</strong>Kleber Mendonça Filho e Juliano Dornelles</div>
+      <div class="info"><strong>Produção</strong>Vitrine Filmes • Globo Filmes</div>
+      <div class="info"><strong>Gênero</strong>Ação • Suspense • Ficção científica</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Elenco</h2>
+    <div class="info cast">Bárbara Colen, Thomás Aquino, Silvero Pereira, Sônia Braga, Udo Kier e Karine Teles</div>
+  </div>
+
+
+</main>
+
+<script>
+(() => {
+ const button = document.getElementById('playFilmButton');
+ const panel = document.getElementById('filmPlayer');
+ const video = document.getElementById('filmVideo');
+ const status = document.getElementById('playerStatus');
+ const close = document.getElementById('closeFilmPlayer');
+ if (!button || !panel || !video || !status) return;
+ button.addEventListener('click', () => {
+   panel.hidden = false;
+   const source = button.dataset.video;
+   video.pause(); video.removeAttribute('src'); video.load();
+   video.src = source; video.load();
+   status.textContent = 'Se o arquivo de vídeo estiver na pasta indicada, use os controles para assistir. Se não carregar, adicione seu arquivo de vídeo autorizado na pasta videos com o nome esperado.';
+   panel.scrollIntoView({behavior:'smooth',block:'start'});
+   video.play().catch(() => {});
+ });
+ video.addEventListener('error', () => { status.textContent = 'Vídeo não encontrado ou formato não compatível. Coloque o arquivo de vídeo na pasta videos, mantendo exatamente o nome indicado no link Assistir Filme. Nenhum filme vem incluído neste projeto.'; });
+ video.addEventListener('loadedmetadata', () => { status.textContent = 'Vídeo carregado. Use os controles para reproduzir, pausar e ajustar o volume.'; });
+ if (close) close.addEventListener('click', () => { video.pause(); panel.hidden = true; button.focus(); });
+})();
+</script>
+</body>
+</html>

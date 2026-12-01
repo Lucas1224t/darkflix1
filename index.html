@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-pagina="inicio">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06152e">
+<title>DarkFlix — Filmes e Séries</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<div class="profile-overlay" id="profileOverlay" hidden>
+<h1>Quem está assistindo?</h1>
+<div class="profiles">
+<button class="profile-choice" data-profile="avatar"><img src="img/avatar.png" alt="Perfil principal">Estudante</button>
+<button class="profile-choice" data-profile="avatar-vermelho"><img src="img/avatar-vermelho.png" alt="Perfil vermelho">Aventura</button>
+<button class="profile-choice" data-profile="avatar-azul"><img src="img/avatar-azul.png" alt="Perfil azul">Séries</button>
+<button class="profile-choice" data-profile="avatar-amarelo"><img src="img/avatar-amarelo.png" alt="Perfil amarelo">Filmes</button>
+</div>
+<button class="manage-profiles" id="manageProfiles">GERENCIAR PERFIS</button>
+</div>
+
+<header class="topbar" id="topbar">
+<a class="brand" href="index.html">
+<img src="img/logo.png" alt="DarkFlix" onerror="this.outerHTML='<span class=brand-fallback>DARKFLIX</span>'">
+</a>
+<nav class="navlinks">
+<a class="active" href="index.html">Início</a>
+<a href="#series" data-filter="série">Séries</a>
+<a href="#filmes" data-filter="filme">Filmes</a>
+<a href="#minha-lista" data-filter="lista">Minha lista</a>
+</nav>
+<div class="navright">
+<div class="searchbox" id="searchbox">
+<button class="icon-btn" id="searchToggle" aria-label="Buscar">⌕</button>
+<input id="searchInput" type="search" placeholder="Títulos, pessoas, gêneros" autocomplete="off">
+</div>
+<button class="auth-btn auth-login" id="enterButton" type="button">Entrar</button>
+<button class="auth-btn auth-register" id="registerButton" type="button">Registrar</button>
+<button class="profile-menu hidden" id="changeProfile" aria-label="Trocar perfil">
+<img id="activeAvatar" src="img/avatar.png" alt="Perfil"><span>⌄</span>
+</button>
+</div>
+</header>
+
+<main id="mainContent">
+<section class="hero" id="hero" style="background-image:url('img/fundos/stranger-things.jpg')">
+<div class="hero-content">
+<div class="eyebrow">S É R I E &nbsp; O R I G I N A L</div>
+<h1 class="hero-logo">STRANGER<br>THINGS</h1>
+<div class="hero-meta">
+<span class="match">98% relevante</span>
+<span>2016</span>
+<span class="age-tag">16</span>
+<span>4 temporadas</span>
+</div>
+<p class="hero-desc">Quando um garoto desaparece, uma pequena cidade descobre experimentos secretos, forças sobrenaturais e uma menina com poderes extraordinários.</p>
+<div class="hero-actions">
+<a class="btn btn-light" href="videos/detalhe-stranger-things.html">▶ &nbsp; Assistir</a>
+<button class="btn btn-dark" id="moreInfo">ⓘ &nbsp; Mais informações</button>
+<button class="round-btn" id="heroSound" title="Ativar som do trailer">♪</button>
+</div>
+</div>
+</section>
+
+<section class="search-results" id="searchResults">
+<h2 id="resultsTitle">Resultados</h2>
+<div class="cards" id="resultsCards"></div>
+<p class="empty-state hidden" id="emptySearch">Nenhum título encontrado. Tente outra busca.</p>
+</section>
+
+<div class="content" id="catalog">
+
+<section class="shelf" id="continuar">
+<div class="shelf-head">
+<h2>Em alta para você</h2>
+<a class="see-all" href="#catalog">Explorar tudo ›</a>
+</div>
+<div class="cards">
+
+<!-- Os filmes são exibidos abaixo. -->
+
+<article class="movie-card" data-title="a noite dos mortos-vivos" data-kind="filme" data-slug="a-noite-dos-mortos-vivos">
+<a href="filmes/PASTA%20FILME/a-noite-dos-mortos-vivos.html">
+<img loading="lazy" src="img/capas/a-noite-dos-mortos-vivos.png" alt="A Noite dos Mortos-Vivos">
+</a>
+<div class="card-overlay">
+<div class="card-title">A Noite dos Mortos-Vivos</div>
+<div class="card-buttons">
+<a class="round-btn" href="filmes/PASTA%20FILME/a-noite-dos-mortos-vivos.html">▶</a>
+<button class="round-btn list-toggle" data-id="a-noite-dos-mortos-vivos">＋</button>
+<button class="round-btn like-toggle" data-id="a-noite-dos-mortos-vivos">👍</button>
+</div>
+<div class="card-meta"><span>1968</span></div>
+</div>
+</article>
+
+<article class="movie-card" data-title="carnaval das almas" data-kind="filme" data-slug="carnaval-das-almas">
+<a href="filmes/PASTA%20FILME/carnaval-das-almas.html">
+<img loading="lazy" src="img/capas/carnaval-das-almas.png" alt="Carnaval das Almas">
+</a>
+<div class="card-overlay">
+<div class="card-title">Carnaval das Almas</div>
+<div class="card-buttons">
+<a class="round-btn" href="filmes/PASTA%20FILME/carnaval-das-almas.html">▶</a>
+<button class="round-btn list-toggle" data-id="carnaval-das-almas">＋</button>
+<button class="round-btn like-toggle" data-id="carnaval-das-almas">👍</button>
+</div>
+<div class="card-meta"><span>1962</span></div>
+</div>
+</article>
+
+<article class="movie-card" data-title="o último homem na terra" data-kind="filme" data-slug="o-ultimo-homem-na-terra">
+<a href="filmes/PASTA%20FILME/o-ultimo-homem-na-terra.html">
+<img loading="lazy" src="img/capas/o-ultimo-homem-na-terra.jpg" alt="O Último Homem na Terra">
+</a>
+<div class="card-overlay">
+<div class="card-title">O Último Homem na Terra</div>
+<div class="card-buttons">
+<a class="round-btn" href="filmes/PASTA%20FILME/o-ultimo-homem-na-terra.html">▶</a>
+<button class="round-btn list-toggle" data-id="o-ultimo-homem-na-terra">＋</button>
+<button class="round-btn like-toggle" data-id="o-ultimo-homem-na-terra">👍</button>
+</div>
+<div class="card-meta"><span>1964</span></div>
+</div>
+</article>
+
+<article class="movie-card" data-title="a pequena loja dos horrores" data-kind="filme" data-slug="a-pequena-loja-dos-horrores">
+<a href="filmes/PASTA%20FILME/a-pequena-loja-dos-horrores.html">
+<img loading="lazy" src="img/capas/a-pequena-loja-dos-horrores.jpg" alt="A Pequena Loja dos Horrores">
+</a>
+<div class="card-overlay">
+<div class="card-title">A Pequena Loja dos Horrores</div>
+<div class="card-buttons">
+<a class="round-btn" href="filmes/PASTA%20FILME/a-pequena-loja-dos-horrores.html">▶</a>
+<button class="round-btn list-toggle" data-id="a-pequena-loja-dos-horrores">＋</button>
+<button class="round-btn like-toggle" data-id="a-pequena-loja-dos-horrores">👍</button>
+</div>
+<div class="card-meta"><span>1960</span></div>
+</div>
+</article>
+
+<article class="movie-card" data-title="a casa da colina" data-kind="filme" data-slug="a-casa-da-colina">
+<a href="filmes/a-casa-da-colina.html">
+<img loading="lazy" src="img/capas/a-casa-da-colina.jpg" alt="A Casa da Colina">
+</a>
+<div class="card-overlay">
+<div class="card-title">A Casa da Colina</div>
+<div class="card-buttons">
+<a class="round-btn" href="filmes/a-casa-da-colina.html">▶</a>
+<button class="round-btn list-toggle" data-id="a-casa-da-colina">＋</button>
+<button class="round-btn like-toggle" data-id="a-casa-da-colina">👍</button>
+</div>
+<div class="card-meta"><span>1959</span></div>
+</div>
+</article>
+
+<article class="movie-card" data-title="plano 9 do espaço sideral" data-kind="filme" data-slug="plano-9-do-espaco-sideral">
+<a href="filmes/PASTA%20FILME/plano-9-do-espaco-sideral.html">
+<img loading="lazy" src="img/capas/plano-9-do-espaco-sideral.jpg" alt="Plano 9 do Espaço Sideral">
+</a>
+<div class="card-overlay">
+<div class="card-title">Plano 9 do Espaço Sideral</div>
+<div class="card-buttons">
+<a class="round-btn" href="filmes/PASTA%20FILME/plano-9-do-espaco-sideral.html">▶</a>
+<button class="round-btn list-toggle" data-id="plano-9-do-espaco-sideral">＋</button>
+<button class="round-btn like-toggle" data-id="plano-9-do-espaco-sideral">👍</button>
+</div>
+<div class="card-meta"><span>1957</span></div>
+</div>
+</article>
+
+<article class="movie-card" data-title="o monstro do mar" data-kind="filme" data-slug="o-monstro-do-mar">
+<a href="filmes/PASTA%20FILME/o-monstro-do-mar.html">
+<img loading="lazy" src="img/capas/o-monstro-do-mar.jpg" alt="O Monstro do Mar">
+</a>
+<div class="card-overlay">
+<div class="card-title">O Monstro do Mar</div>
+<div class="card-buttons">
+<a class="round-btn" href="filmes/PASTA%20FILME/o-monstro-do-mar.html">▶</a>
+<button class="round-btn list-toggle" data-id="o-monstro-do-mar">＋</button>
+<button class="round-btn like-toggle" data-id="o-monstro-do-mar">👍</button>
+</div>
+<div class="card-meta"><span>1954</span></div>
+</div>
+</article>
+
+<article class="movie-card" data-title="o fantasma da ópera" data-kind="filme" data-slug="o-fantasma-da-opera">
+<a href="filmes/PASTA%20FILME/o-fantasma-da-opera.html">
+<img loading="lazy" src="img/capas/o-fantasma-da-opera.jpg" alt="O Fantasma da Ópera">
+</a>
+<div class="card-overlay">
+<div class="card-title">O Fantasma da Ópera</div>
+<div class="card-buttons">
+<a class="round-btn" href="filmes/PASTA%20FILME/o-fantasma-da-opera.html">▶</a>
+<button class="round-btn list-toggle" data-id="o-fantasma-da-opera">＋</button>
+<button class="round-btn like-toggle" data-id="o-fantasma-da-opera">👍</button>
+</div>
+<div class="card-meta"><span>1925</span></div>
+</div>
+</article>
+
+<article class="movie-card" data-title="o general" data-kind="filme" data-slug="o-general">
+<a href="filmes/PASTA%20FILME/o-general.html">
+<img loading="lazy" src="img/capas/o-general.jpg" alt="O General">
+</a>
+<div class="card-overlay">
+<div class="card-title">O General</div>
+<div class="card-buttons">
+<a class="round-btn" href="filmes/PASTA%20FILME/o-general.html">▶</a>
+<button class="round-btn list-toggle" data-id="o-general">＋</button>
+<button class="round-btn like-toggle" data-id="o-general">👍</button>
+</div>
+<div class="card-meta"><span>1926</span></div>
+</div>
+</article>
+
+<article class="movie-card" data-title="o garoto" data-kind="filme" data-slug="o-garoto">
+<a href="filmes/PASTA%20FILME/o-garoto.html">
+<img loading="lazy" src="img/capas/o-garoto.jpg" alt="O Garoto">
+</a>
+<div class="card-overlay">
+<div class="card-title">O Garoto</div>
+<div class="card-buttons">
+<a class="round-btn" href="filmes/PASTA%20FILME/o-garoto.html">▶</a>
+<button class="round-btn list-toggle" data-id="o-garoto">＋</button>
+<button class="round-btn like-toggle" data-id="o-garoto">👍</button>
+</div>
+<div class="card-meta"><span>1921</span></div>
+</div>
+</article>
+
+</div>
+</section>
+
+<section class="shelf" id="series">
+<div class="shelf-head">
+<h2>Séries que você pode gostar</h2>
+<a class="see-all" href="#catalog">Ver tudo ›</a>
+</div>
+<div class="cards">
+<article class="movie-card" data-title="stranger things" data-kind="série" data-slug="stranger-things">
+<a href="videos/detalhe-stranger-things.html"><img loading="lazy" src="img/capas/stranger-things.jpg" alt="Stranger Things"></a>
+<div class="card-overlay">
+<div class="card-title">Stranger Things</div>
+<div class="card-buttons">
+<a class="round-btn" href="videos/detalhe-stranger-things.html">▶</a>
+<button class="round-btn list-toggle" data-id="stranger-things">＋</button>
+<button class="round-btn like-toggle" data-id="stranger-things">👍</button>
+</div>
+<div class="card-meta"><span class="match-small">98% relevante</span><span>2016</span></div>
+</div>
+</article>
+<article class="movie-card" data-title="round 6" data-kind="série" data-slug="round-6">
+<a href="videos/detalhe-round-6.html"><img loading="lazy" src="img/capas/round-6.jpg" alt="Round 6"></a>
+<div class="card-overlay">
+<div class="card-title">Round 6</div>
+<div class="card-buttons">
+<a class="round-btn" href="videos/detalhe-round-6.html">▶</a>
+<button class="round-btn list-toggle" data-id="round-6">＋</button>
+<button class="round-btn like-toggle" data-id="round-6">👍</button>
+</div>
+<div class="card-meta"><span class="match-small">98% relevante</span><span>2021</span></div>
+</div>
+</article>
+</div>
+</section>
+
+<section class="shelf" id="filmes">
+<div class="shelf-head">
+<h2>Filmes para sua próxima sessão</h2>
+<a class="see-all" href="#catalog">Ver tudo ›</a>
+</div>
+<div class="cards">
+
+<article class="movie-card" data-title="f1: o filme" data-kind="filme" data-slug="f1">
+<a href="videos/detalhe-f1.html"><img loading="lazy" src="img/capas/f1.jpg" alt="F1: O Filme"></a>
+<div class="card-overlay">
+<div class="card-title">F1: O Filme</div>
+<div class="card-buttons">
+<a class="round-btn" href="videos/detalhe-f1.html">▶</a>
+<button class="round-btn list-toggle" data-id="f1">＋</button>
+<button class="round-btn like-toggle" data-id="f1">👍</button>
+</div>
+<div class="card-meta"><span class="match-small">96% relevante</span><span>2025</span></div>
+</div>
+</article>
+
+<article class="movie-card" data-title="o protetor" data-kind="filme" data-slug="o-protetor">
+<a href="videos/detalhe-o-protetor.html"><img loading="lazy" src="img/capas/o-protetor.jpg" alt="O Protetor"></a>
+<div class="card-overlay">
+<div class="card-title">O Protetor</div>
+<div class="card-buttons">
+<a class="round-btn" href="videos/detalhe-o-protetor.html">▶</a>
+<button class="round-btn list-toggle" data-id="o-protetor">＋</button>
+<button class="round-btn like-toggle" data-id="o-protetor">👍</button>
+</div>
+<div class="card-meta"><span class="match-small">96% relevante</span><span>2014</span></div>
+</div>
+</article>
+
+<article class="movie-card" data-title="jaula mental" data-kind="filme" data-slug="jaula-mental">
+<a href="videos/detalhe-jaula-mental.html"><img loading="lazy" src="img/capas/jaula-mental.jpg" alt="Jaula Mental"></a>
+<div class="card-overlay">
+<div class="card-title">Jaula Mental</div>
+<div class="card-buttons">
+<a class="round-btn" href="videos/detalhe-jaula-mental.html">▶</a>
+<button class="round-btn list-toggle" data-id="jaula-mental">＋</button>
+<button class="round-btn like-toggle" data-id="jaula-mental">👍</button>
+</div>
+<div class="card-meta"><span class="match-small">96% relevante</span><span>2022</span></div>
+</div>
+</article>
+
+<article class="movie-card" data-title="encurralados" data-kind="filme" data-slug="encurralados">
+<a href="videos/detalhe-encurralados.html"><img loading="lazy" src="img/capas/encurralados.jpg" alt="Encurralados"></a>
+<div class="card-overlay">
+<div class="card-title">Encurralados</div>
+<div class="card-buttons">
+<a class="round-btn" href="videos/detalhe-encurralados.html">▶</a>
+<button class="round-btn list-toggle" data-id="encurralados">＋</button>
+<button class="round-btn like-toggle" data-id="encurralados">👍</button>
+</div>
+<div class="card-meta"><span class="match-small">96% relevante</span><span>2023</span></div>
+</div>
+</article>
+
+<article class="movie-card" data-title="moonfall: ameaça lunar" data-kind="filme" data-slug="moonfall">
+<a href="videos/detalhe-moonfall.html"><img loading="lazy" src="img/capas/moonfall.jpg" alt="Moonfall: Ameaça Lunar"></a>
+<div class="card-overlay">
+<div class="card-title">Moonfall: Ameaça Lunar</div>
+<div class="card-buttons">
+<a class="round-btn" href="videos/detalhe-moonfall.html">▶</a>
+<button class="round-btn list-toggle" data-id="moonfall">＋</button>
+<button class="round-btn like-toggle" data-id="moonfall">👍</button>
+</div>
+<div class="card-meta"><span class="match-small">96% relevante</span><span>2022</span></div>
+</div>
+</article>
+
+<article class="movie-card" data-title="o abismo" data-kind="filme" data-slug="o-abismo">
+<a href="videos/detalhe-o-abismo.html"><img loading="lazy" src="img/capas/o-abismo.jpg" alt="O Abismo"></a>
+<div class="card-overlay">
+<div class="card-title">O Abismo</div>
+<div class="card-buttons">
+<a class="round-btn" href="videos/detalhe-o-abismo.html">▶</a>
+<button class="round-btn list-toggle" data-id="o-abismo">＋</button>
+<button class="round-btn like-toggle" data-id="o-abismo">👍</button>
+</div>
+<div class="card-meta"><span class="match-small">96% relevante</span><span>2023</span></div>
+</div>
+</article>
+
+<article class="movie-card" data-title="alma de caçador" data-kind="filme" data-slug="alma-de-cacador">
+<a href="videos/detalhe-alma-de-cacador.html"><img loading="lazy" src="img/capas/alma-de-cacador.jpg" alt="Alma de Caçador"></a>
+<div class="card-overlay">
+<div class="card-title">Alma de Caçador</div>
+<div class="card-buttons">
+<a class="round-btn" href="videos/detalhe-alma-de-cacador.html">▶</a>
+<button class="round-btn list-toggle" data-id="alma-de-cacador">＋</button>
+<button class="round-btn like-toggle" data-id="alma-de-cacador">👍</button>
+</div>
+<div class="card-meta"><span class="match-small">96% relevante</span><span>2024</span></div>
+</div>
+</article>
+
+<article class="movie-card" data-title="lift: roubo nas alturas" data-kind="filme" data-slug="lift">
+<a href="videos/detalhe-lift.html"><img loading="lazy" src="img/capas/lift.jpg" alt="Lift: Roubo nas Alturas"></a>
+<div class="card-overlay">
+<div class="card-title">Lift: Roubo nas Alturas</div>
+<div class="card-buttons">
+<a class="round-btn" href="videos/detalhe-lift.html">▶</a>
+<button class="round-btn list-toggle" data-id="lift">＋</button>
+<button class="round-btn like-toggle" data-id="lift">👍</button>
+</div>
+<div class="card-meta"><span class="match-small">96% relevante</span><span>2024</span></div>
+</div>
+</article>
+
+</div>
+</section>
+
+<section class="shelf" id="minha-lista">
+<div class="shelf-head">
+<h2>Minha Lista</h2>
+<a class="see-all" href="#minha-lista">Salvos por você</a>
+</div>
+<div class="cards" id="myListCards"></div>
+<p class="empty-state" id="emptyList">Sua lista está vazia. Use o botão ＋ nos títulos para guardar seus favoritos.</p>
+</section>
+
+<section class="shelf" id="gostei">
+<div class="shelf-head"><h2>Você curtiu</h2></div>
+<div class="cards" id="likedCards"></div>
+<p class="empty-state" id="emptyLiked">Os títulos de que você gostar aparecerão aqui.</p>
+</section>
+
+<section class="shelf" id="filmes-brasileiros">
+<div class="shelf-head">
+<h2>Filmes brasileiros • DarkFlix</h2>
+<a class="see-all" href="#filmes-brasileiros">14 títulos</a>
+</div>
+<div class="cards">
+
+<article class="movie-card" data-title="2 coelhos" data-kind="filme" data-slug="2-coelhos">
+<a href="filmes/2-coelhos.html" aria-label="Ver 2 Coelhos"><img loading="lazy" src="img/imagens/2-coelhos.jpg" alt="Capa de 2 Coelhos"></a>
+<div class="card-overlay"><div class="card-title">2 Coelhos</div><div class="card-buttons"><a class="round-btn" href="filmes/2-coelhos.html" aria-label="Abrir 2 Coelhos">▶</a></div><div class="card-meta"><span>2012</span></div></div>
+</article>
+
+<article class="movie-card" data-title="assalto ao banco central" data-kind="filme" data-slug="assalto-ao-banco-central">
+<a href="filmes/assalto-ao-banco-central.html" aria-label="Ver Assalto ao Banco Central"><img loading="lazy" src="img/imagens/assalto-ao-banco-central.jpg" alt="Capa de Assalto ao Banco Central"></a>
+<div class="card-overlay"><div class="card-title">Assalto ao Banco Central</div><div class="card-buttons"><a class="round-btn" href="filmes/assalto-ao-banco-central.html" aria-label="Abrir Assalto ao Banco Central">▶</a></div><div class="card-meta"><span>2011</span></div></div>
+</article>
+
+<article class="movie-card" data-title="bacurau" data-kind="filme" data-slug="bacurau">
+<a href="filmes/bacurau.html" aria-label="Ver Bacurau"><img loading="lazy" src="img/imagens/bacurau.jpg" alt="Capa de Bacurau"></a>
+<div class="card-overlay"><div class="card-title">Bacurau</div><div class="card-buttons"><a class="round-btn" href="filmes/bacurau.html" aria-label="Abrir Bacurau">▶</a></div><div class="card-meta"><span>2019</span></div></div>
+</article>
+
+<article class="movie-card" data-title="c.o.e. – comando de operações especiais" data-kind="filme" data-slug="c-o-e-comando-de-operacoes-especiais">
+<a href="filmes/c-o-e-comando-de-opera-es-especiais.html" aria-label="Ver C.O.E. – Comando de Operações Especiais"><img loading="lazy" src="img/imagens/c-o-e-comando-de-operacoes-especiais.jpg" alt="Capa de C.O.E. – Comando de Operações Especiais"></a>
+<div class="card-overlay"><div class="card-title">C.O.E. – Comando de Operações Especiais</div><div class="card-buttons"><a class="round-btn" href="filmes/c-o-e-comando-de-opera-es-especiais.html" aria-label="Abrir C.O.E. – Comando de Operações Especiais">▶</a></div><div class="card-meta"><span>2024</span></div></div>
+</article>
+
+<article class="movie-card" data-title="disparos" data-kind="filme" data-slug="disparos">
+<a href="filmes/disparos.html" aria-label="Ver Disparos"><img loading="lazy" src="img/imagens/disparos.jpg" alt="Capa de Disparos"></a>
+<div class="card-overlay"><div class="card-title">Disparos</div><div class="card-buttons"><a class="round-btn" href="filmes/disparos.html" aria-label="Abrir Disparos">▶</a></div><div class="card-meta"><span>2012</span></div></div>
+</article>
+
+<article class="movie-card" data-title="federal" data-kind="filme" data-slug="federal">
+<a href="filmes/federal.html" aria-label="Ver Federal"><img loading="lazy" src="img/imagens/federal.jpg" alt="Capa de Federal"></a>
+<div class="card-overlay"><div class="card-title">Federal</div><div class="card-buttons"><a class="round-btn" href="filmes/federal.html" aria-label="Abrir Federal">▶</a></div><div class="card-meta"><span>2010</span></div></div>
+</article>
+
+<article class="movie-card" data-title="o cangaceiro" data-kind="filme" data-slug="o-cangaceiro">
+<a href="filmes/o-cangaceiro.html" aria-label="Ver O Cangaceiro"><img loading="lazy" src="img/imagens/o-cangaceiro.jpg" alt="Capa de O Cangaceiro"></a>
+<div class="card-overlay"><div class="card-title">O Cangaceiro</div><div class="card-buttons"><a class="round-btn" href="filmes/o-cangaceiro.html" aria-label="Abrir O Cangaceiro">▶</a></div><div class="card-meta"><span>1953</span></div></div>
+</article>
+
+<article class="movie-card" data-title="o doutrinador" data-kind="filme" data-slug="o-doutrinador">
+<a href="filmes/o-doutrinador.html" aria-label="Ver O Doutrinador"><img loading="lazy" src="img/imagens/o-doutrinador.jpg" alt="Capa de O Doutrinador"></a>
+<div class="card-overlay"><div class="card-title">O Doutrinador</div><div class="card-buttons"><a class="round-btn" href="filmes/o-doutrinador.html" aria-label="Abrir O Doutrinador">▶</a></div><div class="card-meta"><span>2018</span></div></div>
+</article>
+
+<article class="movie-card" data-title="operações especiais" data-kind="filme" data-slug="operacoes-especiais">
+<a href="filmes/operacoes-especiais.html" aria-label="Ver Operações Especiais"><img loading="lazy" src="img/imagens/operacoes-especiais.jpg" alt="Capa de Operações Especiais"></a>
+<div class="card-overlay"><div class="card-title">Operações Especiais</div><div class="card-buttons"><a class="round-btn" href="filmes/operacoes-especiais.html" aria-label="Abrir Operações Especiais">▶</a></div><div class="card-meta"><span>2015</span></div></div>
+</article>
+
+<article class="movie-card" data-title="reza a lenda" data-kind="filme" data-slug="reza-a-lenda">
+<a href="filmes/reza-a-lenda.html" aria-label="Ver Reza a Lenda"><img loading="lazy" src="img/imagens/reza-a-lenda.jpg" alt="Capa de Reza a Lenda"></a>
+<div class="card-overlay"><div class="card-title">Reza a Lenda</div><div class="card-buttons"><a class="round-btn" href="filmes/reza-a-lenda.html" aria-label="Abrir Reza a Lenda">▶</a></div><div class="card-meta"><span>2016</span></div></div>
+</article>
+
+<article class="movie-card" data-title="rota comando" data-kind="filme" data-slug="rota-comando">
+<a href="filmes/rota-comando.html" aria-label="Ver Rota Comando"><img loading="lazy" src="img/imagens/rota-comando.jpg" alt="Capa de Rota Comando"></a>
+<div class="card-overlay"><div class="card-title">Rota Comando</div><div class="card-buttons"><a class="round-btn" href="filmes/rota-comando.html" aria-label="Abrir Rota Comando">▶</a></div><div class="card-meta"><span>2009</span></div></div>
+</article>
+
+<article class="movie-card" data-title="segurança nacional" data-kind="filme" data-slug="seguranca-nacional">
+<a href="filmes/seguranca-nacional.html" aria-label="Ver Segurança Nacional"><img loading="lazy" src="img/imagens/seguranca-nacional.jpg" alt="Capa de Segurança Nacional"></a>
+<div class="card-overlay"><div class="card-title">Segurança Nacional</div><div class="card-buttons"><a class="round-btn" href="filmes/seguranca-nacional.html" aria-label="Abrir Segurança Nacional">▶</a></div><div class="card-meta"><span>2010</span></div></div>
+</article>
+
+<article class="movie-card" data-title="tropa de elite" data-kind="filme" data-slug="tropa-de-elite">
+<a href="filmes/tropa-de-elite.html" aria-label="Ver Tropa de Elite"><img loading="lazy" src="img/imagens/tropa-de-elite.jpg" alt="Capa de Tropa de Elite"></a>
+<div class="card-overlay"><div class="card-title">Tropa de Elite</div><div class="card-buttons"><a class="round-btn" href="filmes/tropa-de-elite.html" aria-label="Abrir Tropa de Elite">▶</a></div><div class="card-meta"><span>2007</span></div></div>
+</article>
+
+<article class="movie-card" data-title="tropa de elite 2" data-kind="filme" data-slug="tropa-de-elite-2">
+<a href="filmes/tropa-de-elite-2.html" aria-label="Ver Tropa de Elite 2"><img loading="lazy" src="img/imagens/tropa-de-elite-2.jpg" alt="Capa de Tropa de Elite 2"></a>
+<div class="card-overlay"><div class="card-title">Tropa de Elite 2</div><div class="card-buttons"><a class="round-btn" href="filmes/tropa-de-elite-2.html" aria-label="Abrir Tropa de Elite 2">▶</a></div><div class="card-meta"><span>2010</span></div></div>
+</article>
+
+</div>
+</section>
+
+</div>
+</main>
+
+<footer class="footer">
+<div class="footer-links">
+<a href="#">Áudio e legendas</a>
+<a href="#">Central de ajuda</a>
+<a href="#">Termos de uso</a>
+<a href="#">Privacidade</a>
+</div>
+<p>DarkFlix • Projeto educacional de catálogo de filmes e séries.</p>
+</footer>
+
+<div class="auth-modal" id="registerModal" hidden>
+<div class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
+<button class="auth-close" id="closeRegister" aria-label="Fechar">×</button>
+<h2 id="registerTitle">Crie sua conta DarkFlix</h2>
+<p class="auth-subtitle">Cadastre-se para personalizar sua experiência.</p>
+<form id="registerForm">
+<label for="registerName">Nome</label>
+<input id="registerName" name="name" autocomplete="name" required placeholder="Seu nome">
+<label for="registerEmail">E-mail</label>
+<input id="registerEmail" name="email" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
+<label for="registerPassword">Senha</label>
+<input id="registerPassword" name="password" type="password" minlength="6" autocomplete="new-password" required placeholder="Mínimo de 6 caracteres">
+<button class="auth-submit" type="submit">Criar conta</button>
+<p class="auth-note" id="registerMessage">Demonstração visual: o cadastro ainda não está conectado a um servidor.</p>
+</form>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="trailerModal" hidden>
+<div class="modal-panel">
+<div class="modal-head">
+<h2 id="modalTitle">Trailer</h2>
+<button class="icon-btn" id="closeModal" aria-label="Fechar">✕</button>
+</div>
+<div class="modal-video" id="modalVideo"></div>
+<p class="modal-note">O trailer é carregado do YouTube quando há conexão com a internet.</p>
+</div>
+</div>
+
+<!-- Modal de reprodução do YouTube -->
+<div class="youtube-player-modal" id="youtubePlayerModal" hidden>
+<div class="youtube-player-panel">
+<div class="youtube-player-header">
+<h2 id="youtubePlayerTitle">Assistir</h2>
+<div class="youtube-player-actions">
+<a id="openYoutubeButton" href="#" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+<button type="button" id="closeYoutubePlayer" aria-label="Fechar">✕</button>
+</div>
+</div>
+<div class="youtube-frame-container" id="youtubeFrameContainer"></div>
+</div>
+</div>
+
+<style>
+.youtube-player-modal[hidden] { display: none !important; }
+.youtube-player-modal {
+position: fixed;
+inset: 0;
+z-index: 99999;
+background: rgba(0,0,0,.96);
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 20px;
+}
+.youtube-player-panel {
+width: min(1100px, 100%);
+background: #06152e;
+border: 1px solid rgba(255,255,255,.12);
+border-radius: 12px;
+overflow: hidden;
+}
+.youtube-player-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 15px;
+padding: 14px 18px;
+color: white;
+}
+.youtube-player-header h2 {
+margin: 0;
+font-size: 18px;
+}
+.youtube-player-actions {
+display: flex;
+align-items: center;
+gap: 15px;
+}
+.youtube-player-actions a {
+color: white;
+text-decoration: none;
+font-size: 14px;
+}
+.youtube-player-actions a:hover { text-decoration: underline; }
+.youtube-player-actions button {
+border: 0;
+background: transparent;
+color: white;
+font-size: 25px;
+cursor: pointer;
+}
+.youtube-frame-container {
+position: relative;
+width: 100%;
+aspect-ratio: 16 / 9;
+background: #000;
+}
+.youtube-frame-container iframe {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+border: 0;
+}
+@media(max-width:600px) {
+.youtube-player-modal { padding: 8px; }
+.youtube-player-header { align-items: flex-start; }
+.youtube-player-header h2 { font-size: 15px; }
+.youtube-player-actions { gap: 9px; }
+.youtube-player-actions a { font-size: 12px; }
+}
+</style>
+
+<script src="js/script.js"></script>
+<script src="js/video.js"></script>
+</body>
+</html>

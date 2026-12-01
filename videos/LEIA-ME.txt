@@ -1,0 +1,12 @@
+DARKFLIX V2 — VÍDEOS
+
+Coloque aqui os arquivos de vídeo que você tem autorização para usar.
+Os nomes precisam corresponder aos caminhos usados pelos botões “ASSISTIR FILME” nas páginas HTML.
+
+Exemplos de nomes esperados:
+Tropa de Elite.mp4
+Tropa de Elite 2.mp4
+Bacurau.mp4
+2 Coelhos.mp4
+
+Os arquivos de filmes não estão incluídos no ZIP. O player HTML5 será exibido ao clicar em “ASSISTIR FILME” e mostrará uma mensagem caso o arquivo não exista ou não seja compatível.

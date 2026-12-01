@@ -1,0 +1,232 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Noite dos Mortos-Vivos | DarkFlix</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#06152e;color:#f3f8ff;font-family:Arial,Helvetica,sans-serif}
+.hero{
+min-height:520px;
+background:linear-gradient(90deg,#05090f 8%,rgba(5,9,15,.90) 42%,rgba(5,9,15,.35) 100%),url("../../img/capas/a-noite-dos-mortos-vivos.png") center/cover no-repeat;
+display:flex;
+align-items:flex-end
+}
+.hero-content{max-width:1200px;width:100%;margin:auto;padding:60px 25px 45px}
+.logo{color:#48b5ff;font-weight:900;letter-spacing:2px;margin-bottom:22px;text-shadow:0 0 18px #1685ff55}
+h1{font-size:clamp(34px,6vw,64px);margin:0 0 15px;max-width:850px}
+.meta{display:flex;gap:14px;flex-wrap:wrap;color:#d7e5f5;margin-bottom:18px}
+.tag{background:#0878e8;padding:6px 10px;border-radius:5px;font-weight:bold}
+.synopsis{font-size:18px;line-height:1.65;max-width:800px;color:#e1e9f2}
+.container{max-width:1200px;margin:auto;padding:35px 25px 60px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:35px}
+.btn{display:inline-block;padding:13px 22px;border-radius:7px;text-decoration:none;font-weight:bold;background:#0878e8;color:#fff;border:1px solid #2994ff;cursor:pointer;transition:.2s}
+.btn:hover{background:#0862c5;transform:translateY(-1px);box-shadow:0 5px 18px #0878e855}
+.btn.secondary{background:#102c50;border:1px solid #2c5b8b}
+.section{margin-top:35px}
+.section h2{font-size:24px;border-left:4px solid #1685ff;padding-left:12px;color:#dceeff}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
+.info{background:#0b2343;border:1px solid #1c4772;border-radius:10px;padding:18px}
+.info strong{display:block;color:#70baff;font-size:12px;text-transform:uppercase;margin-bottom:7px}
+.cast{line-height:1.8;color:#d5dfeb}
+.film-player{margin:28px 0 38px;padding:18px;background:#071b35;border:1px solid #1d5489;border-radius:12px;box-shadow:0 10px 32px #0005}
+.film-player[hidden]{display:none}
+.player-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.player-heading h2{margin:0;font-size:20px}
+.film-player video{width:100%;max-width:none;max-height:72vh;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:10px;margin:0 auto 10px}
+.player-status{margin:8px 0 0;color:#b9d9f7;font-size:14px;line-height:1.5}
+.note{font-size:12px;color:#8196aa;margin-top:35px}
+@media(max-width:600px){
+.hero{min-height:560px}
+.hero-content{padding:40px 18px 30px}
+.container{padding:25px 18px 45px}
+.film-player{padding:12px}
+.player-heading h2{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+<div class="hero-content">
+<div class="logo">DarkFlix</div>
+
+<h1>A Noite dos Mortos-Vivos</h1>
+
+<div class="meta">
+<span class="tag">Terror • Zumbis</span>
+<span>1968</span>
+<span>Classificação não confirmada</span>
+<span>96 min</span>
+<span>Preto e branco</span>
+</div>
+
+<p class="synopsis">
+Depois de visitar o túmulo do pai, Barbara e seu irmão Johnny são atacados por um homem aparentemente morto. Barbara consegue escapar e se refugia em uma antiga casa de campo, onde encontra outros sobreviventes. Enquanto criaturas que saíram de seus túmulos cercam a propriedade, o grupo precisa lutar para continuar vivo. Mas o medo e os conflitos entre os sobreviventes podem ser tão perigosos quanto os próprios mortos-vivos.
+</p>
+</div>
+</section>
+
+<main class="container">
+
+<div class="actions">
+<button class="btn" id="playFilmButton" type="button" data-video="../videos/A Noite dos Mortos-Vivos.mp4">
+▶ ASSISTIR FILME
+</button>
+
+<a class="btn secondary" href="../../index.html">← VOLTAR AO CATÁLOGO</a>
+</div>
+
+<section class="film-player" id="filmPlayer" hidden aria-label="Reprodutor do filme">
+
+<div class="player-heading">
+<h2>▶ Reprodutor DarkFlix</h2>
+<button class="btn secondary" id="closeFilmPlayer" type="button">Fechar player ✕</button>
+</div>
+
+<video id="filmVideo" controls playsinline preload="metadata">
+Seu navegador não suporta reprodução de vídeo.
+</video>
+
+<p class="player-status" id="playerStatus" role="status">Carregando vídeo...</p>
+</section>
+
+<div class="section">
+<h2>Sobre o filme</h2>
+
+<div class="info-grid">
+
+<div class="info">
+<strong>Direção</strong>
+George A. Romero
+</div>
+
+<div class="info">
+<strong>Roteiro</strong>
+George A. Romero e John A. Russo
+</div>
+
+<div class="info">
+<strong>Produção</strong>
+Russell W. Streiner e Karl Hardman
+</div>
+
+<div class="info">
+<strong>Produtora</strong>
+Image Ten
+</div>
+
+<div class="info">
+<strong>Gênero</strong>
+Terror • Zumbis • Suspense
+</div>
+
+<div class="info">
+<strong>Ano de lançamento</strong>
+1968
+</div>
+
+<div class="info">
+<strong>Duração</strong>
+96 minutos
+</div>
+
+<div class="info">
+<strong>País de origem</strong>
+Estados Unidos
+</div>
+
+<div class="info">
+<strong>Idioma original</strong>
+Inglês
+</div>
+
+<div class="info">
+<strong>Fotografia</strong>
+George A. Romero
+</div>
+
+<div class="info">
+<strong>Formato</strong>
+Preto e branco
+</div>
+
+</div>
+</div>
+
+<div class="section">
+<h2>Elenco</h2>
+
+<div class="info cast">
+Duane Jones — Ben<br>
+Judith O'Dea — Barbara<br>
+Russell W. Streiner — Johnny<br>
+Karl Hardman — Harry Cooper<br>
+Marilyn Eastman — Helen Cooper<br>
+Keith Wayne — Tom<br>
+Judith Ridley — Judy<br>
+Kyra Schon — Karen Cooper<br>
+George Kosana — Xerife McClelland<br>
+Bill Hinzman — Morto-vivo do cemitério
+</div>
+</div>
+
+<p class="note">
+DarkFlix — Sua História. Seu Mundo. Seu DarkFlix.
+</p>
+
+</main>
+
+<script>
+(() => {
+const button = document.getElementById('playFilmButton');
+const panel = document.getElementById('filmPlayer');
+const video = document.getElementById('filmVideo');
+const status = document.getElementById('playerStatus');
+const close = document.getElementById('closeFilmPlayer');
+
+if (!button || !panel || !video || !status) return;
+
+button.addEventListener('click', () => {
+panel.hidden = false;
+
+const source = button.dataset.video;
+
+video.pause();
+video.removeAttribute('src');
+video.load();
+
+video.src = source;
+video.load();
+
+status.textContent = 'Carregando vídeo...';
+
+panel.scrollIntoView({behavior:'smooth',block:'start'});
+
+video.play().catch(() => {});
+});
+
+video.addEventListener('error', () => {
+status.textContent = 'Vídeo não encontrado ou formato não compatível. Verifique se o arquivo está na pasta videos e se o nome está correto.';
+});
+
+video.addEventListener('loadedmetadata', () => {
+status.textContent = 'Vídeo carregado. Use os controles para reproduzir, pausar e ajustar o volume.';
+});
+
+if (close) {
+close.addEventListener('click', () => {
+video.pause();
+panel.hidden = true;
+button.focus();
+});
+}
+})();
+</script>
+
+</body>
+</html>
